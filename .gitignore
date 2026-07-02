@@ -1,0 +1,37 @@
+# never commit real config or secrets
+config.env
+specs/*.local.yaml
+deploy/*.local.json
+deploy/deployment-settings.json
+# any generated deployment-settings payload (carries real IPs, OU, KV URIs)
+deploy/*deployment-settings*.json
+.env
+*.pem
+*.key
+node_modules/
+*.log
+.DS_Store
+# transient state / scratch files written by the recovery + tracking tooling
+.sync_*
+.track.json
+.track*.json
+.st_*
+.fix_*
+.rv_*
+.v_hdr
+.*_hdr
+.*_body
+.*_state.json
+.inv_data.json
+.sys_data.json
+.hwvalidate.json
+.bld_ds.json
+.bld_arc.json
+.scan-result.json
+.vfail.json
+.dc_*
+.svc_*
+.ipam_*
+.lc_*
+.ds_body.json
+deploy/*-deployment-settings.json

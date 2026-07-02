@@ -1,0 +1,36 @@
+# Example spec for a new 2-node switchless Azure Local cluster.
+# Copy to specs/<name>.local.yaml (gitignored) and fill in real values.
+# NO secrets here — creds come from the environment at runtime.
+
+cluster:
+  name: my-2node-fl              # Azure Local (stack-hci) cluster name
+  resource_group: my-rg          # Azure resource group
+  location: eastus
+  custom_location: my-2node-fl-cl
+
+nodes:                           # exactly 2, healthy, homogeneous
+  - name: node-a
+    idrac: 203.0.113.X          # iDRAC mgmt IP (creds via IDRAC_PASS env)
+    serial: SERVICE_TAG_A        # match against inventory.sh output
+  - name: node-b
+    idrac: 203.0.113.Y
+    serial: SERVICE_TAG_B
+
+network:
+  switchless: true               # storage NICs cross-cabled node-to-node
+  storage_nics: [NIC.Slot.2-1-1, NIC.Slot.2-2-1]   # the cross-cabled pair (per inventory)
+
+witness:
+  type: cloud                    # cloud | fileshare
+  # cloud: a storage account in the same subscription
+  # fileshare: a reachable SMB path \\\\server\\share
+
+aks_arc:                         # optional: workload cluster to create on the new HCI cluster
+  enabled: true
+  cluster_name: aks-myworkload-prod
+  control_plane_count: 1
+  node_pools:
+    - name: nodepool1
+      count: 1
+      vm_size: Standard_A4_v2    # 4 vCPU / 8 GiB; size to your hardware
+  gpu: false                     # true only if the nodes have a matching GPU
